@@ -1,616 +1,928 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DuCore Cable Technologies</title>
-  <meta name="description" content="UAE-based supplier for power, control, instrumentation and data cables, plus automation components." />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DuCore Cable Technologies | Cable and automation supply in Dubai</title>
+  <meta name="description" content="Power, control, instrumentation and data cable, plus panel and automation parts. Matched to your BOQ, with datasheets for consultant approval. Based in Dubai, delivering across the UAE and GCC.">
+  <link rel="canonical" href="https://www.ducore.ae/">
+  <meta name="theme-color" content="#05163B">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DuCore Cable Technologies">
+  <meta property="og:title" content="DuCore Cable Technologies | Cable and automation supply in Dubai">
+  <meta property="og:description" content="Cable and automation supply, matched line by line to your BOQ.">
+  <meta property="og:url" content="https://www.ducore.ae/">
+  <meta property="og:image" content="https://www.ducore.ae/assets/img/og-ducore.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" type="image/webp"
+        imagesrcset="assets/img/hero-cable-core-800.webp 800w, assets/img/hero-cable-core-1280.webp 1280w, assets/img/hero-cable-core-1920.webp 1920w, assets/img/hero-cable-core-2720.webp 2720w"
+        imagesizes="100vw">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "DuCore Cable Technologies",
+    "url": "https://www.ducore.ae/",
+    "logo": "https://www.ducore.ae/assets/apple-touch-icon.png",
+    "email": "info@ducore.ae",
+    "telephone": "+971545766707",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Meydan Grandstand, 6th Floor, Meydan Road",
+      "addressLocality": "Nad Al Sheba, Dubai",
+      "addressCountry": "AE"
+    },
+    "areaServed": ["AE", "SA", "OM", "QA", "BH", "KW"]
+  }
+  </script>
 
   <style>
+    /* =========================================================
+       DuCore Cable Technologies — site styles
+       Spacing and type follow the LiftKit golden-ratio scale
+       (factor 1.618, base md = 1rem).
+       ========================================================= */
     :root {
-      /* --- COLOR PALETTE --- */
-      --col-navy: #05163b;
-      --col-orange: #ff4e00;
-      --col-amber: #ff9100;
-      --col-white: #ffffff;
-      --col-light: #f8fafc;  /* Slate 50 */
-      --col-border: #e2e8f0; /* Slate 200 */
-      --col-text-main: #0f172a; /* Slate 900 */
-      --col-text-muted: #64748b; /* Slate 500 */
+      /* Colour */
+      --navy: #05163B;          /* brand ink */
+      --navy-deep: #020B22;     /* hero, footer */
+      --navy-raised: #0A1F4D;   /* surfaces on dark */
+      --signal: #FF6A00;        /* primary action fill (navy text on it: 6.2:1) */
+      --signal-hover: #FF8226;
+      --amber: #FF9100;         /* accent text on dark (7.9:1 on navy) */
+      --copper-ink: #B84300;    /* accent text on light (5.5:1 on white) */
+      --steel: #EEF1F5;         /* light band */
+      --paper: #FFFFFF;
+      --rule-light: #D5DBE4;
+      --rule-dark: rgba(255, 255, 255, 0.14);
+      --text: #05163B;
+      --text-muted: #475569;     /* 7.6:1 on white */
+      --text-muted-steel: #5A6478;/* 5.3:1 on steel */
+      --text-on-dark: #F5F7FA;
+      --text-on-dark-muted: #A9B4C7;
 
-      /* --- SCALES --- */
-      --space-xs: 0.5rem;
-      --space-sm: 1rem;
-      --space-md: 1.5rem;
-      --space-lg: 3rem;
-      --space-xl: 5rem;
-      
-      --radius-sm: 4px;
-      --radius-md: 12px;
+      /* IEC 60445 conductor colours, used for the brand stripe */
+      --core-brown: #7B4A2B;
+      --core-black: #15171C;
+      --core-grey: #8C929C;
+      --core-blue: #2160C4;
+      --core-green: #2E9B3E;
+      --core-yellow: #F4C900;
+
+      /* LiftKit spacing (golden ratio) */
+      --s-3xs: 0.146rem;
+      --s-2xs: 0.236rem;
+      --s-xs: 0.382rem;
+      --s-sm: 0.618rem;
+      --s-md: 1rem;
+      --s-lg: 1.618rem;
+      --s-xl: 2.618rem;
+      --s-2xl: 4.236rem;
+      --s-3xl: 6.854rem;
+
+      /* LiftKit type scale */
+      --fs-display1: clamp(2.618rem, 0.9rem + 3.9vw, 4.236rem);
+      --fs-display2: clamp(2.058rem, 1.6rem + 1.6vw, 2.618rem);
+      --fs-title1: clamp(1.618rem, 1.3rem + 1vw, 2.058rem);
+      --fs-title2: 1.618rem;
+      --fs-title3: 1.272rem;
+      --fs-heading: 1.129rem;
+      --fs-body: 1rem;
+      --fs-callout: 0.943rem;
+      --fs-label: 0.836rem;
+      --fs-caption: 0.786rem;
+
+      --font-display: "Manrope", system-ui, sans-serif;
+      --font-body: "IBM Plex Sans", system-ui, sans-serif;
+      --font-arabic: "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif;
+
+      --radius-sm: 0.236rem;
+      --radius-md: 0.382rem;
+
+      --header-h: 4.236rem;
+      --wrap: 75rem;
+      --gutter: clamp(1rem, 4vw, 2.618rem);
+      --focus: var(--navy);
     }
 
-    /* --- RESET & BASE --- */
+    /* ---------- Base ---------- */
     *, *::before, *::after { box-sizing: border-box; }
-    
-    html, body {
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--header-h); }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body {
       margin: 0;
-      padding: 0;
-      width: 100%;
-      overflow-x: hidden; /* CRITICAL FIX: Prevents horizontal scrolling */
-      font-family: 'Inter', sans-serif;
-      color: var(--col-text-main);
-      background-color: var(--col-white);
-      line-height: 1.6;
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      line-height: 1.618;
+      color: var(--text);
+      background: var(--paper);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+    p { margin: 0; text-wrap: pretty; }
+    ul, ol, dl, dd { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+    .on-dark { --focus: var(--amber); color: var(--text-on-dark); }
 
-    img { max-width: 100%; display: block; }
-    a { text-decoration: none; color: inherit; transition: 0.2s ease; }
+    .wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+    .band { padding-block: var(--s-3xl); }
+    .visually-hidden {
+      position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+    }
+    .skip-link {
+      position: absolute; left: var(--s-md); top: -4rem; z-index: 200;
+      background: var(--signal); color: var(--navy); font-weight: 600;
+      padding: var(--s-sm) var(--s-md); border-radius: var(--radius-sm); text-decoration: none;
+    }
+    .skip-link:focus { top: var(--s-sm); }
 
-    /* --- TYPOGRAPHY --- */
-    h1, h2, h3 {
-      font-family: 'Manrope', sans-serif;
-      color: var(--col-navy);
-      margin: 0 0 var(--space-xs) 0;
-      line-height: 1.2;
-    }
-    h1 { font-weight: 800; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -0.02em; }
-    h2 { font-weight: 800; font-size: clamp(1.8rem, 3vw, 2.5rem); }
-    h3 { font-weight: 700; font-size: 1.25rem; }
-    p { margin-bottom: var(--space-sm); color: var(--col-text-muted); }
-    
-    .label {
-      text-transform: uppercase;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      font-weight: 700;
-      color: var(--col-orange);
-      margin-bottom: var(--space-xs);
-      display: block;
-    }
-
-    /* --- LAYOUT UTILS --- */
-    .wrap {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 var(--space-md);
-    }
-    section { padding: var(--space-xl) 0; }
-    
-    /* --- BUTTONS --- */
+    /* ---------- Buttons ---------- */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 24px;
-      font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: var(--s-sm);
+      min-height: 2.9rem;
+      padding: var(--s-sm) var(--s-lg);
+      font: 600 var(--fs-body)/1.2 var(--font-body);
+      text-decoration: none;
       border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      white-space: nowrap;
       cursor: pointer;
-      font-size: 0.95rem;
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--col-orange), var(--col-amber));
-      color: white;
-      box-shadow: 0 4px 12px rgba(255, 78, 0, 0.25);
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 78, 0, 0.35); }
-    
-    .btn-outline {
-      border: 1px solid var(--col-border);
-      background: white;
-      color: var(--col-navy);
-    }
-    .btn-outline:hover { border-color: var(--col-navy); }
+    .btn svg { width: 1.2em; height: 1.2em; flex: none; }
+    .btn--primary { background: var(--signal); color: var(--navy); }
+    .btn--primary:hover { background: var(--signal-hover); }
+    .btn--ghost-dark { color: var(--text-on-dark); border-color: rgba(255,255,255,.42); background: transparent; }
+    .btn--ghost-dark:hover { border-color: var(--text-on-dark); background: rgba(255,255,255,.06); }
+    .btn--ghost { color: var(--navy); border-color: var(--navy); background: transparent; }
+    .btn--ghost:hover { background: var(--navy); color: var(--paper); }
+    .btn--small { min-height: 2.4rem; padding: var(--s-xs) var(--s-md); font-size: var(--fs-callout); }
 
-    /* --- HEADER --- */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.98);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--col-border);
-      height: 80px; 
+    /* ---------- Header ---------- */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      height: var(--header-h);
+      background: var(--navy);
+      border-bottom: 1px solid var(--rule-dark);
     }
-    .nav-flex {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 100%;
+    .site-header .wrap { height: 100%; display: flex; align-items: center; gap: var(--s-xl); }
+    .brand { display: flex; align-items: center; gap: var(--s-sm); text-decoration: none; color: var(--text-on-dark); margin-right: auto; }
+    .brand img { width: 2.618rem; height: 2.618rem; }
+    .brand-name { display: flex; flex-direction: column; line-height: 1; }
+    .brand-name b { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-title3); letter-spacing: -0.01em; }
+    .brand-name span { font-size: 0.56rem; letter-spacing: 0.32em; color: var(--text-on-dark-muted); margin-top: var(--s-2xs); text-transform: uppercase; }
+    .nav { display: flex; align-items: center; gap: var(--s-lg); }
+    .nav a { color: var(--text-on-dark-muted); text-decoration: none; font-weight: 500; font-size: var(--fs-callout); padding-block: var(--s-xs); }
+    .nav a:hover { color: var(--text-on-dark); }
+    .header-actions { display: flex; align-items: center; gap: var(--s-sm); }
+    .icon-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2.618rem; height: 2.618rem; border-radius: var(--radius-sm);
+      color: var(--text-on-dark); border: 1px solid var(--rule-dark);
     }
-    .brand-link {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand-logo {
-      height: 40px; 
-      width: auto;
-    }
-    .brand-text {
-      font-family: 'Manrope', sans-serif;
-      font-weight: 800;
-      font-size: 1.125rem;
-      color: var(--col-navy);
-      letter-spacing: -0.01em;
-      line-height: 1.1;
-      max-width: 150px; 
-    }
-    
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 32px; 
-      padding: 0;
-      margin: 0;
-      align-items: center; 
-    }
-    nav a {
-      font-weight: 600;
-      font-size: 0.95rem;
-      color: var(--col-text-main);
-    }
-    nav a:hover { color: var(--col-orange); }
-    
-    .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+    .icon-link:hover { border-color: rgba(255,255,255,.5); }
+    .icon-link svg { width: 1.25rem; height: 1.25rem; }
+    .menu-toggle { display: none; background: none; cursor: pointer; }
+    .menu-toggle .bar { display: block; width: 1.1rem; height: 2px; background: currentColor; margin: 3px auto; transition: transform .2s ease, opacity .2s ease; }
+    .menu-toggle[aria-expanded="true"] .bar:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .bar:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] .bar:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
 
-    /* --- HERO --- */
+    /* ---------- Hero ---------- */
     .hero {
-      background: radial-gradient(circle at 70% 30%, #0a2463 0%, var(--col-navy) 60%);
-      color: white;
-      padding: 100px 0 120px;
       position: relative;
-    }
-    .hero-grid {
+      background: var(--navy-deep);
+      color: var(--text-on-dark);
+      min-height: clamp(36rem, calc(100svh - var(--header-h)), 52rem);
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: var(--space-xl);
-      align-items: center;
-    }
-    .hero h1 { color: white; margin-bottom: var(--space-md); }
-    .hero p { color: #cbd5e1; font-size: 1.2rem; max-width: 90%; }
-    
-    /* --- HERO VISUAL (HALO) --- */
-    .hero-visual {
-      position: relative;
-      height: 450px;
-      background: #020b1f; 
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: var(--radius-md);
+      grid-template-rows: 1fr auto;
       overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: crosshair;
+      isolation: isolate;
     }
-    .dots-container {
-      display: grid;
-      grid-template-columns: repeat(50, 1fr); 
-      width: 100%;
-      height: 100%;
+    .hero-media { position: absolute; inset: 0; z-index: -1; }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; translate: 17% 0; }
+    .hero-media::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, var(--navy-deep) 0%, var(--navy-deep) 17%, rgba(2,11,34,.78) 32%, rgba(2,11,34,.15) 56%, rgba(2,11,34,0) 70%),
+        linear-gradient(0deg, rgba(2,11,34,.9) 0%, rgba(2,11,34,0) 30%);
     }
-    .dot {
-      width: 2px;
-      height: 2px;
-      background-color: rgba(255,255,255,0.1);
-      border-radius: 50%;
-      margin: auto;
-      transition: background-color 0.1s, transform 0.1s;
-      will-change: background-color, transform;
+    .hero-copy { align-self: center; padding-block: var(--s-2xl) var(--s-xl); }
+    .hero-copy > * { max-width: 37rem; }
+    .hero h1 { font-size: var(--fs-display1); line-height: 1.04; letter-spacing: -0.03em; max-width: 11.4em; }
+    .nw { white-space: nowrap; }
+    .hero-lede { margin-top: var(--s-lg); font-size: var(--fs-title3); line-height: 1.5; color: #D3DAE6; max-width: 31rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-sm); margin-top: var(--s-xl); }
+    .hero-facts {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--rule-dark);
     }
-    .dot.active {
-      background-color: var(--col-orange);
-      box-shadow: 0 0 4px var(--col-orange);
-      transform: scale(1.5);
-    }
-    
-    .pill {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.15);
-      padding: 6px 16px;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      color: #e2e8f0;
-      letter-spacing: 0.05em;
+    .hero-facts li { padding: var(--s-lg) var(--s-lg) var(--s-lg) 0; }
+    .hero-facts li + li { padding-left: var(--s-lg); border-left: 1px solid var(--rule-dark); }
+    .hero-facts b { display: block; font-weight: 600; font-size: var(--fs-callout); color: var(--text-on-dark); }
+    .hero-facts span { display: block; font-size: var(--fs-label); color: var(--text-on-dark-muted); margin-top: var(--s-3xs); }
+
+    /* Conductor stripe: the five IEC core colours */
+    .core-stripe {
+      height: var(--s-xs);
+      background: linear-gradient(90deg,
+        var(--core-brown) 0 20%, var(--core-black) 20% 40%, var(--core-grey) 40% 60%,
+        var(--core-blue) 60% 80%, transparent 80% 100%),
+        repeating-linear-gradient(135deg, var(--core-green) 0 10px, var(--core-yellow) 10px 20px);
     }
 
-    /* --- CARDS --- */
-    .grid-3 {
-      display: grid;
-      /* FIX: Reduced minmax from 320px to 280px to fit mobile screens */
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: var(--space-md);
+    /* One orchestrated load moment */
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-media img { animation: settle 1.8s cubic-bezier(.2,.7,.2,1) both; }
+      .hero-copy > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+      .hero-copy > :nth-child(2) { animation-delay: .12s; }
+      .hero-copy > :nth-child(3) { animation-delay: .24s; }
+      @keyframes settle { from { transform: scale(1.06); opacity: .4; } to { transform: none; opacity: 1; } }
+      @keyframes rise { from { transform: translateY(var(--s-sm)); opacity: 0; } to { transform: none; opacity: 1; } }
     }
-    .card {
-      background: white;
-      border: 1px solid var(--col-border);
-      border-radius: var(--radius-md);
-      padding: var(--space-md);
-      transition: all 0.3s ease;
+
+    /* ---------- Section heads ---------- */
+    .section-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-xl); align-items: end; margin-bottom: var(--s-2xl); }
+    .section-head h2 { font-size: var(--fs-display2); line-height: 1.1; }
+    .section-head p { color: var(--text-muted); max-width: 34rem; }
+
+    /* ---------- Products (tabs) ---------- */
+    .tabs { display: flex; gap: var(--s-xl); border-bottom: 1px solid var(--rule-light); }
+    .tab {
+      appearance: none; background: none; border: 0; cursor: pointer;
+      font: 700 var(--fs-heading)/1.3 var(--font-display); letter-spacing: -0.01em;
+      color: var(--text-muted);
+      padding: var(--s-md) 0;
       position: relative;
-      overflow: hidden;
     }
-    .card:hover {
-      border-color: var(--col-orange);
-      transform: translateY(-5px);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    .tab::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: transparent; }
+    .tab:hover { color: var(--navy); }
+    .tab[aria-selected="true"] { color: var(--navy); }
+    .tab[aria-selected="true"]::after { background: var(--signal); }
+    .panel { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-2xl); padding-top: var(--s-xl); align-items: start; }
+    .panel[hidden] { display: none; }
+    .panel-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-md); background: var(--steel); }
+    .panel h3 { font-size: var(--fs-title1); line-height: 1.15; }
+    .panel-intro { color: var(--text-muted); margin-top: var(--s-md); }
+    .spec-list { margin-top: var(--s-lg); border-top: 1px solid var(--rule-light); }
+    .spec-list li { display: grid; grid-template-columns: 10rem 1fr; gap: var(--s-md); padding-block: var(--s-sm); border-bottom: 1px solid var(--rule-light); font-size: var(--fs-callout); }
+    .spec-list b { font-weight: 600; }
+    .spec-list span { color: var(--text-muted); }
+    .panel .btn { margin-top: var(--s-lg); }
+    @media (prefers-reduced-motion: no-preference) {
+      .panel:not([hidden]) { animation: fade .35s ease both; }
+      @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
     }
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; width: 4px; height: 100%;
-      background: var(--col-orange);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .card:hover::before { opacity: 1; }
 
-    /* --- PROCESS --- */
-    .step-card {
-      background: var(--col-light);
-      border: 1px solid var(--col-border);
-      padding: var(--space-lg) var(--space-md);
+    /* ---------- Kitting ---------- */
+    .kitting { background: var(--navy); overflow-x: clip; }
+    .kitting-grid { display: grid; grid-template-columns: 6fr 5fr; gap: var(--s-2xl); align-items: center; }
+    .kitting h2 { font-size: var(--fs-display2); line-height: 1.1; max-width: 14em; }
+    .kitting-lede { margin-top: var(--s-lg); color: #D3DAE6; max-width: 34rem; }
+    .kit-points { margin-top: var(--s-xl); border-top: 1px solid var(--rule-dark); }
+    .kit-points li { display: grid; grid-template-columns: 13rem 1fr; gap: var(--s-md); padding-block: var(--s-md); border-bottom: 1px solid var(--rule-dark); }
+    .kit-points b { font-weight: 600; }
+    .kit-points span { color: var(--text-on-dark-muted); }
+    .kitting .btn { margin-top: var(--s-xl); }
+
+    .tags { position: relative; display: grid; place-items: center; padding: var(--s-xl) 0; }
+    .tag {
+      position: relative;
+      width: min(100%, 24rem);
+      background: #FBFBF8;
+      color: #1A1D24;
       border-radius: var(--radius-md);
-      text-align: center;
-      transition: transform 0.3s ease;
+      padding: var(--s-lg) var(--s-lg) var(--s-lg) var(--s-2xl);
+      box-shadow: 0 1.618rem 2.618rem -1rem rgba(0,0,0,.55);
+      transform: rotate(-2.5deg);
+      font-variant-numeric: tabular-nums;
     }
-    .step-card:hover {
-      background: white;
-      transform: translateY(-8px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-      border-color: var(--col-orange);
+    .tag--back { position: absolute; transform: rotate(4deg) translate(1.6rem, -0.6rem); background: #E9ECEF; opacity: .9; }
+    .tag--back * { visibility: hidden; }
+    .tag::before { /* punched hole */
+      content: ""; position: absolute; left: var(--s-md); top: 50%; width: 1rem; height: 1rem; margin-top: -.5rem;
+      border-radius: 50%; background: var(--navy); box-shadow: inset 0 0 0 2px #C9CED6;
     }
-    .step-number {
-      background: var(--col-navy);
-      color: white;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.25rem;
-      margin: 0 auto var(--space-md);
-      box-shadow: 0 4px 10px rgba(5, 22, 59, 0.3);
+    .tag::after { /* tie wrap */
+      content: ""; position: absolute; left: -2.618rem; top: 50%; width: 3.6rem; height: 4px; margin-top: -2px;
+      background: #2B2F36; border-radius: 2px;
     }
-    .step-card:hover .step-number {
-      background: var(--col-orange);
-    }
+    .tag-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-md); padding-bottom: var(--s-sm); border-bottom: 2px solid #1A1D24; }
+    .tag-head strong { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-heading); letter-spacing: -0.01em; }
+    .tag-head span { font-size: var(--fs-caption); font-weight: 600; background: var(--signal); color: var(--navy); padding: 0 var(--s-xs); border-radius: 2px; }
+    .tag dl { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s-md); row-gap: var(--s-2xs); margin-top: var(--s-sm); font-size: var(--fs-callout); }
+    .tag dt { color: #5C6470; }
+    .tag dd { font-weight: 600; }
+    .tags figcaption { margin-top: var(--s-lg); font-size: var(--fs-label); color: var(--text-on-dark-muted); text-align: center; }
 
-    /* --- UTILS --- */
-    .bg-light { background-color: var(--col-light); border-top: 1px solid var(--col-border); border-bottom: 1px solid var(--col-border); }
-    
-    .chip-container { display: flex; flex-wrap: wrap; gap: 10px; }
-    .chip {
-      background: white;
-      border: 1px solid var(--col-border);
-      padding: 8px 16px;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--col-navy);
-      transition: 0.2s;
+    /* ---------- How it works ---------- */
+    .how { background: var(--steel); }
+    .how .section-head p { color: var(--text-muted-steel); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-xl); counter-reset: step; position: relative; }
+    .steps::before { /* the run of cable joining the steps */
+      content: ""; position: absolute; left: 1.309rem; right: 33%; top: 1.309rem; height: 2px; background: var(--navy);
     }
-    .chip:hover {
-      background: var(--col-navy);
-      color: white;
-      border-color: var(--col-navy);
+    .step { position: relative; }
+    .step-num {
+      position: relative; z-index: 1;
+      display: grid; place-items: center;
+      width: 2.618rem; height: 2.618rem; border-radius: 50%;
+      background: var(--navy); color: var(--paper);
+      font: 800 var(--fs-heading)/1 var(--font-display);
+      box-shadow: 0 0 0 var(--s-xs) var(--steel);
     }
+    .step:last-child .step-num { background: var(--signal); color: var(--navy); }
+    .step h3 { margin-top: var(--s-lg); font-size: var(--fs-title3); line-height: 1.25; }
+    .step p { margin-top: var(--s-xs); color: var(--text-muted-steel); max-width: 22rem; }
+    .how-cta { margin-top: var(--s-2xl); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-md) var(--s-lg); }
+    .how-cta p { color: var(--text-muted-steel); }
 
-    /* --- FORM --- */
-    form {
-      background: white;
-      padding: var(--space-lg);
+    /* ---------- Company ---------- */
+    .company-grid { display: grid; grid-template-columns: 5fr 6fr; gap: var(--s-2xl); align-items: start; }
+    .company h2 { font-size: var(--fs-display2); line-height: 1.1; }
+    .company-copy p { margin-top: var(--s-lg); color: var(--text-muted); max-width: 32rem; }
+    .facts { border-top: 2px solid var(--navy); }
+    .facts div { display: grid; grid-template-columns: 9rem 1fr; gap: var(--s-md); padding-block: var(--s-md); border-bottom: 1px solid var(--rule-light); }
+    .facts dt { font-weight: 600; }
+    .facts dd { color: var(--text-muted); }
+
+    /* ---------- Quote ---------- */
+    .quote { background: var(--navy-deep); }
+    .quote-grid { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s-2xl); align-items: start; }
+    .quote h2 { font-size: var(--fs-display2); line-height: 1.1; }
+    .quote-lede { margin-top: var(--s-lg); color: #D3DAE6; max-width: 28rem; }
+    .contact-list { margin-top: var(--s-xl); border-top: 1px solid var(--rule-dark); }
+    .contact-list li { display: grid; grid-template-columns: 1.25rem 1fr; gap: var(--s-md); align-items: start; padding-block: var(--s-md); border-bottom: 1px solid var(--rule-dark); }
+    .contact-list svg { width: 1.25rem; height: 1.25rem; color: var(--amber); margin-top: 0.2rem; }
+    .contact-list small { display: block; color: var(--text-on-dark-muted); font-size: var(--fs-label); }
+    .contact-list a { text-decoration: none; font-weight: 600; }
+    .contact-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .rfq {
+      background: var(--navy-raised);
+      border: 1px solid var(--rule-dark);
       border-radius: var(--radius-md);
-      border: 1px solid var(--col-border);
-      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      padding: var(--s-xl);
     }
-    .form-group { margin-bottom: var(--space-sm); }
-    label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; }
-    input, select, textarea {
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-md); }
+    .field { display: flex; flex-direction: column; gap: var(--s-xs); margin-bottom: var(--s-md); }
+    .field label { font-weight: 600; font-size: var(--fs-callout); }
+    .field label .opt { font-weight: 400; color: var(--text-on-dark-muted); }
+    .field input, .field select, .field textarea {
       width: 100%;
-      padding: 12px;
-      border: 1px solid var(--col-border);
+      font: 400 var(--fs-body)/1.5 var(--font-body);
+      color: var(--text-on-dark);
+      background: var(--navy-deep);
+      border: 1px solid rgba(255,255,255,.28);
       border-radius: var(--radius-sm);
-      font-family: inherit;
+      padding: var(--s-sm) var(--s-md);
+      min-height: 2.9rem;
     }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--col-orange);
-      box-shadow: 0 0 0 3px rgba(255, 78, 0, 0.1);
-    }
+    .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--text-on-dark-muted) 50%), linear-gradient(135deg, var(--text-on-dark-muted) 50%, transparent 50%); background-position: calc(100% - 1.2rem) 50%, calc(100% - 0.85rem) 50%; background-size: 0.35rem 0.35rem; background-repeat: no-repeat; padding-right: 2.4rem; }
+    .field textarea { min-height: 9rem; resize: vertical; }
+    .field input::placeholder, .field textarea::placeholder { color: #7D8AA3; }
+    .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--amber); outline-offset: 0; border-color: var(--amber); }
+    .field [aria-invalid="true"] { border-color: #FF8A80; }
+    .field-error { color: #FFB4AB; font-size: var(--fs-label); }
+    .field-error:empty { display: none; }
+    .rfq-actions { display: flex; flex-wrap: wrap; gap: var(--s-sm); margin-top: var(--s-sm); }
+    .rfq-note { margin-top: var(--s-md); font-size: var(--fs-label); color: var(--text-on-dark-muted); }
 
-    /* --- FOOTER --- */
-    footer {
-      background: var(--col-navy);
-      color: #94a3b8;
-      padding: var(--space-xl) 0;
-      font-size: 0.95rem;
-    }
-    footer a { color: white; }
-    footer .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: var(--space-lg);
-      margin-bottom: var(--space-lg);
-    }
+    /* ---------- Footer ---------- */
+    .site-footer { background: var(--navy-deep); border-top: 1px solid var(--rule-dark); padding-block: var(--s-2xl) var(--s-xl); font-size: var(--fs-callout); }
+    .footer-grid { display: grid; grid-template-columns: 4fr 3fr 3fr 2fr; gap: var(--s-xl); }
+    .footer-brand .brand { margin-right: 0; color: var(--text-on-dark); }
+    .site-footer .brand { color: var(--text-on-dark); }
+    .footer-brand p { margin-top: var(--s-md); color: var(--text-on-dark-muted); max-width: 20rem; }
+    .arabic-name { text-align: left; font-family: var(--font-arabic); font-weight: 500; font-size: var(--fs-heading); color: var(--text-on-dark-muted); margin-top: var(--s-md); }
+    .site-footer h2 { font-family: var(--font-body); font-size: var(--fs-callout); font-weight: 600; letter-spacing: 0; color: var(--text-on-dark); margin-bottom: var(--s-sm); }
+    .site-footer li + li { margin-top: var(--s-2xs); }
+    .site-footer a { color: var(--text-on-dark-muted); text-decoration: none; }
+    .site-footer a:hover { color: var(--text-on-dark); }
+    .site-footer address { font-style: normal; color: var(--text-on-dark-muted); }
+    .footer-base { margin-top: var(--s-2xl); padding-top: var(--s-lg); border-top: 1px solid var(--rule-dark); color: var(--text-on-dark-muted); font-size: var(--fs-label); }
 
-    /* --- RESPONSIVE --- */
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1080px) {
+      .nav { gap: var(--s-md); }
+      .hero-facts { grid-template-columns: repeat(2, 1fr); }
+      .hero-facts li:nth-child(3) { padding-left: 0; border-left: 0; }
+      .hero-facts li:nth-child(n+3) { border-top: 1px solid var(--rule-dark); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
     @media (max-width: 900px) {
-      /* FIX: Reduce padding to prevent narrow content */
-      .wrap { padding: 0 1rem; } 
-      
-      .hero-grid { grid-template-columns: 1fr; text-align: center; }
-      .hero-visual { display: none; }
-      .nav-flex nav { display: none; }
-      .mobile-menu-btn { display: block; }
-      h1 { font-size: 2.2rem; }
-      
-      .brand-text { font-size: 1rem; max-width: 130px; }
+      .nav, .header-actions .icon-link:not(.menu-toggle) { display: none; }
+      .menu-toggle { display: inline-flex; flex-direction: column; justify-content: center; }
+      .site-header.is-open .nav {
+        display: flex; flex-direction: column; align-items: stretch; gap: 0;
+        position: absolute; top: var(--header-h); left: 0; right: 0;
+        background: var(--navy); border-bottom: 1px solid var(--rule-dark);
+        padding: var(--s-sm) var(--gutter) var(--s-lg);
+      }
+      .site-header.is-open .nav a { padding-block: var(--s-md); border-bottom: 1px solid var(--rule-dark); font-size: var(--fs-body); color: var(--text-on-dark); }
+
+      .hero { display: block; min-height: 0; }
+      .hero-media { position: relative; inset: auto; height: 17rem; }
+      .hero-media img { object-position: 80% 50%; translate: none; }
+      .hero-media::after { background: linear-gradient(0deg, var(--navy-deep) 0%, rgba(2,11,34,0) 45%); }
+      .hero-copy { padding-block: 0 var(--s-xl); margin-top: calc(var(--s-xl) * -1); position: relative; }
+      .hero h1 { font-size: clamp(2.2rem, 8.4vw, 2.9rem); }
+      .hero-lede { font-size: var(--fs-body); }
+
+      .section-head, .panel, .kitting-grid, .company-grid, .quote-grid { grid-template-columns: 1fr; }
+      .section-head { gap: var(--s-md); margin-bottom: var(--s-xl); }
+      .panel { gap: var(--s-lg); }
+      .tabs { flex-direction: column; gap: 0; border-bottom: 0; border-left: 1px solid var(--rule-light); }
+      .tab { text-align: left; padding: var(--s-sm) var(--s-md); }
+      .tab::after { left: -1px; right: auto; top: 0; bottom: 0; width: 3px; height: auto; }
+      .steps { grid-template-columns: 1fr; gap: var(--s-lg); }
+      .steps::before { display: none; }
+      .step:not(:last-child)::after { content: ""; position: absolute; left: calc(1.309rem - 1px); top: 2.618rem; bottom: calc(var(--s-lg) * -1); width: 2px; background: var(--navy); }
+      .step { display: grid; grid-template-columns: 2.618rem 1fr; column-gap: var(--s-md); }
+      .step h3 { margin-top: var(--s-xs); }
+      .step p { grid-column: 2; }
+      .tags { padding-block: var(--s-lg) 0; }
+      .band { padding-block: var(--s-2xl); }
+    }
+    @media (max-width: 560px) {
+      .brand-name span { display: none; }
+      .hide-xs { display: none; }
+      .header-actions .btn { padding-inline: var(--s-md); }
+      .hero-facts { grid-template-columns: 1fr; }
+      .hero-facts li, .hero-facts li + li { padding: var(--s-md) 0; border-left: 0; }
+      .hero-facts li + li { border-top: 1px solid var(--rule-dark); }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .spec-list li, .kit-points li, .facts div { grid-template-columns: 1fr; gap: var(--s-3xs); }
+      .field-row { grid-template-columns: 1fr; gap: 0; }
+      .rfq { padding: var(--s-lg); }
+      .rfq-actions .btn { flex: 1 1 100%; }
+      .footer-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <header>
-    <div class="wrap nav-flex">
-      <a href="#" class="brand-link">
-        <img src="Image_1.svg" alt="DuCore Logo" class="brand-logo">
-        <div class="brand-text">DuCore Cable Technologies</div>
+  <!-- Inline icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></g></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+  </svg>
+
+  <header class="site-header on-dark" id="top">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="DuCore Cable Technologies, back to top">
+        <img src="assets/mark.svg" alt="" width="42" height="42">
+        <span class="brand-name"><b>DuCore</b><span>Cable Technologies</span></span>
       </a>
-      
-      <nav>
-        <ul>
-          <li><a href="#products">Products</a></li>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact" class="btn btn-primary" style="color: white;">Request Quote</a></li>
-        </ul>
+      <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="#products">Products</a>
+        <a href="#kitting">Kitting</a>
+        <a href="#how">How it works</a>
+        <a href="#company">Company</a>
       </nav>
-      
-      <button class="mobile-menu-btn">☰</button>
+      <div class="header-actions">
+        <a class="icon-link" href="https://wa.me/971545766707" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+          <svg aria-hidden="true"><use href="#i-chat"/></svg>
+        </a>
+        <a class="btn btn--primary btn--small" href="#quote">Send <span class="hide-xs">your&nbsp;</span>BOQ</a>
+        <button class="icon-link menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="pill">🇦🇪 UAE-Based Industrial Supplier</span>
-        <h1 style="margin-top: 16px;">Reliable Cables & Automation Components.</h1>
-        <p>We source, kit, and deliver power, control, and data connectivity. Built for engineers and project managers who need specs matched and timelines met.</p>
-        <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: start; margin-top: var(--space-md);">
-          <a href="#contact" class="btn btn-primary">Get a Quote</a>
-          <a href="#products" class="btn btn-outline" style="background: transparent; color: white; border-color: rgba(255,255,255,0.3);">View Catalog</a>
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero on-dark" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <picture>
+          <source type="image/webp"
+                  srcset="assets/img/hero-cable-core-800.webp 800w, assets/img/hero-cable-core-1280.webp 1280w, assets/img/hero-cable-core-1920.webp 1920w, assets/img/hero-cable-core-2720.webp 2720w"
+                  sizes="100vw">
+          <img src="assets/img/hero-cable-core-1920.jpg" width="1920" height="1084" fetchpriority="high"
+               alt="Cut end of an armoured power cable showing four copper cores in brown, black, grey and blue insulation">
+        </picture>
+      </div>
+
+      <div class="wrap hero-copy">
+        <h1 id="hero-title">Cable and automation supply, matched <span class="nw">line by line</span> to your&nbsp;BOQ.</h1>
+        <p class="hero-lede">We match each line to the exact brand or an approved equivalent, send datasheets for consultant approval, and deliver it cut and labelled.</p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#quote">Send your BOQ</a>
+          <a class="btn btn--ghost-dark" href="https://wa.me/971545766707?text=Hi%20DuCore%2C%20I%20need%20a%20price%20for%3A%20" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-chat"/></svg>Chat on WhatsApp
+          </a>
         </div>
       </div>
-      
-      <div class="hero-visual" id="visualContainer">
-        <div class="dots-container" id="dotsGrid">
+
+      <div class="wrap">
+        <ul class="hero-facts">
+          <li><b>Licensed in Dubai</b><span>Meydan Free Zone company</span></li>
+          <li><b>Reply within 24 hours</b><span>To every RFQ, Monday to Saturday</span></li>
+          <li><b>Datasheets with every quote</b><span>Ready for consultant approval</span></li>
+          <li><b>UAE and GCC delivery</b><span>Registered with Dubai Customs</span></li>
+        </ul>
+      </div>
+    </section>
+    <div class="core-stripe" aria-hidden="true"></div>
+
+    <!-- ================= PRODUCTS ================= -->
+    <section class="band" id="products" aria-labelledby="products-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="products-title">What we supply</h2>
+          <p>Three product lines, sourced to your specification. If your spec names a brand, we quote that brand or an approved equivalent, never a guess.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Product lines">
+          <button class="tab" role="tab" id="tab-power" aria-controls="panel-power" aria-selected="true">Power and control cable</button>
+          <button class="tab" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1">Data and instrumentation</button>
+          <button class="tab" role="tab" id="tab-panel" aria-controls="panel-panel" aria-selected="false" tabindex="-1">Panel and automation parts</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-power" aria-labelledby="tab-power" tabindex="0">
+          <div class="panel-media">
+            <picture>
+              <source type="image/webp" srcset="assets/img/power-cable-drums-700.webp 700w, assets/img/power-cable-drums-1100.webp 1100w, assets/img/power-cable-drums-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw">
+              <img src="assets/img/power-cable-drums-1100.jpg" width="1100" height="829" loading="lazy" alt="Wooden drums of black armoured power cable in a warehouse">
+            </picture>
           </div>
-        
-        <div style="position: absolute; bottom: 30px; left: 30px; color: rgba(255,255,255,0.5); font-family: monospace; font-size: 0.9rem; pointer-events: none;">
-          > SYSTEM_STATUS: ONLINE<br>
-          > REGION: UAE_DUBAI<br>
-          > STOCK: LIVE
+          <div>
+            <h3>Power and control cable</h3>
+            <p class="panel-intro">Low-voltage cable for distribution, motors and control circuits, to IEC and BS standards.</p>
+            <ul class="spec-list">
+              <li><b>LV power</b><span>0.6/1 kV, PVC or XLPE insulated, copper or aluminium</span></li>
+              <li><b>Armoured</b><span>SWA and STA, single and multicore</span></li>
+              <li><b>Control</b><span>Flexible YY, screened CY and braided SY</span></li>
+              <li><b>Fire performance</b><span>LSZH and fire-resistant cable</span></li>
+            </ul>
+            <a class="btn btn--ghost" href="#quote" data-line="Power and control cable">Get a price for power cable</a>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-data" aria-labelledby="tab-data" tabindex="0" hidden>
+          <div class="panel-media">
+            <picture>
+              <source type="image/webp" srcset="assets/img/data-cable-tray-700.webp 700w, assets/img/data-cable-tray-1100.webp 1100w, assets/img/data-cable-tray-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw">
+              <img src="assets/img/data-cable-tray-1100.jpg" width="1100" height="829" loading="lazy" alt="Blue, grey and black data and instrumentation cables strapped in a galvanised cable tray">
+            </picture>
+          </div>
+          <div>
+            <h3>Data and instrumentation</h3>
+            <p class="panel-intro">Structured cabling and signal cable for building systems, process control and BMS.</p>
+            <ul class="spec-list">
+              <li><b>Data</b><span>Cat6, Cat6A and Cat7, solid and patch</span></li>
+              <li><b>Instrumentation</b><span>Pairs and triads, individual and overall screen</span></li>
+              <li><b>Fibre optic</b><span>Patch cords and patching components</span></li>
+              <li><b>Equivalents</b><span>Approved alternatives to Belden and other named brands</span></li>
+            </ul>
+            <a class="btn btn--ghost" href="#quote" data-line="Data and instrumentation">Get a price for data cable</a>
+          </div>
+        </div>
+
+        <div class="panel" role="tabpanel" id="panel-panel" aria-labelledby="tab-panel" tabindex="0" hidden>
+          <div class="panel-media">
+            <picture>
+              <source type="image/webp" srcset="assets/img/control-panel-700.webp 700w, assets/img/control-panel-1100.webp 1100w, assets/img/control-panel-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 58vw">
+              <img src="assets/img/control-panel-1100.jpg" width="1100" height="829" loading="lazy" alt="Inside a control panel with terminal blocks, relays, a controller and labelled wiring">
+            </picture>
+          </div>
+          <div>
+            <h3>Panel and automation parts</h3>
+            <p class="panel-intro">The parts around the cable, for panel builders, maintenance teams and site installs.</p>
+            <ul class="spec-list">
+              <li><b>Accessories</b><span>Cable glands, lugs, ferrules, markers, ties and heat shrink</span></li>
+              <li><b>Containment</b><span>Cable trays and trunking</span></li>
+              <li><b>Enclosures</b><span>Industrial enclosures and IP-rated mounting boxes</span></li>
+              <li><b>Automation</b><span>LED indicators, connectors, PCBs, microcontrollers and switchgear parts</span></li>
+            </ul>
+            <a class="btn btn--ghost" href="#quote" data-line="Panel and automation parts">Get a price for panel parts</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="services">
-    <div class="wrap">
-      <div class="grid-3">
-        <article class="card">
-          <span class="label">Supply</span>
-          <h3>On-Spec Cables</h3>
-          <p>Power, control, and instrumentation cables that match your BOQ and standards (IEC/BS). No approximations.</p>
-        </article>
-        <article class="card">
-          <span class="label">Components</span>
-          <h3>Automation Parts</h3>
-          <p>Sourcing LEDs, PCBs, connectors, and enclosures for industrial automation and maintenance.</p>
-        </article>
-        <article class="card">
-          <span class="label">Logistics</span>
-          <h3>Project Kitting</h3>
-          <p>We cut, label, and box materials by room or panel, reducing wasted man-hours on your site.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="products" class="bg-light">
-    <div class="wrap">
-      <div style="max-width: 700px; margin-bottom: var(--space-lg);">
-        <h2>Core Categories</h2>
-        <p>Standard lines available for rapid delivery. If your spec lists a specific brand, we provide the exact match or an approved equivalent.</p>
-      </div>
-
-      <div class="grid-3">
-        <div class="card">
-          <h3>LV Power & Control</h3>
-          <ul style="padding-left: 20px; color: var(--col-text-muted); margin-bottom: 0; margin-top: 10px;">
-            <li>0.6/1kV Power (PVC/XLPE)</li>
-            <li>Armoured (SWA/STA)</li>
-            <li>Control Flex & YY/SY/CY</li>
-            <li>Fire Resistant (LSZH)</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Data & Instrumentation</h3>
-          <ul style="padding-left: 20px; color: var(--col-text-muted); margin-bottom: 0; margin-top: 10px;">
-            <li>Cat6, Cat6A, Cat7</li>
-            <li>Instrumentation Pairs/Triads</li>
-            <li>Belden Equivalents</li>
-            <li>Fiber Optic Patching</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Accessories</h3>
-          <ul style="padding-left: 20px; color: var(--col-text-muted); margin-bottom: 0; margin-top: 10px;">
-            <li>Cable Glands & Lugs</li>
-            <li>Cable Trays & Trunking</li>
-            <li>Industrial Enclosures</li>
-            <li>Markers & Ferrules</li>
-          </ul>
-        </div>
-      </div>
-
-      <div style="margin-top: var(--space-md);">
-        <p class="label">Quick Links</p>
-        <div class="chip-container">
-          <a href="#contact" class="chip">LED Indicators</a>
-          <a href="#contact" class="chip">Microcontrollers</a>
-          <a href="#contact" class="chip">Heat Shrink</a>
-          <a href="#contact" class="chip">Cable Ties</a>
-          <a href="#contact" class="chip">Switchgear Components</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap">
-    <h2 style="text-align: center; margin-bottom: var(--space-lg);">How we work</h2>
-    <div class="grid-3">
-      
-      <div class="step-card">
-        <div class="step-number">1</div>
-        <h3>Send BOQ</h3>
-        <p>Email your Bill of Quantities or drawings. We review specs and identify required standards.</p>
-      </div>
-
-      <div class="step-card">
-        <div class="step-number">2</div>
-        <h3>Quote & Tech Sub</h3>
-        <p>We confirm pricing, lead times, and provide datasheets for consultant approval.</p>
-      </div>
-
-      <div class="step-card">
-        <div class="step-number">3</div>
-        <h3>Delivery</h3>
-        <p>Materials are prepped, packed, and delivered to site—labeled for easy installation.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="contact" class="bg-light">
-    <div class="wrap">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-xl);">
-        
+    <!-- ================= KITTING ================= -->
+    <section class="band kitting on-dark" id="kitting" aria-labelledby="kitting-title">
+      <div class="wrap kitting-grid">
         <div>
-          <h2>Request a Quote</h2>
-          <p>Please provide project details or attach your list. We aim to respond to all RFQs within 24 hours.</p>
-          
-          <div style="margin-top: var(--space-md); border-left: 4px solid var(--col-orange); padding-left: 20px;">
-            <p><strong>Email:</strong> info@ducore.ae</p>
-            <p><strong>Office:</strong> Dubai, United Arab Emirates</p>
-            <p><strong>Hours:</strong> Mon-Sat, 09:00 - 18:00</p>
-          </div>
+          <h2 id="kitting-title">Cut, labelled and boxed by panel.</h2>
+          <p class="kitting-lede">Send your cable schedule and we prepare the material before it reaches site. Your team installs instead of sorting drums.</p>
+          <ul class="kit-points">
+            <li><b>Cut to your schedule</b><span>Lengths taken from your cable schedule, not full drums.</span></li>
+            <li><b>Tagged for install</b><span>Circuit, size and destination on every tag.</span></li>
+            <li><b>Packed by room or panel</b><span>One box per distribution board or room.</span></li>
+          </ul>
+          <a class="btn btn--primary" href="#quote" data-line="Project kitting">Ask about kitting</a>
         </div>
 
-        <form action="https://formspree.io/f/your-id" method="POST">
-          <div class="form-group">
-            <label>Name / Company</label>
-            <input type="text" name="name" required>
+        <figure class="tags" style="margin:0">
+          <div class="tag tag--back" aria-hidden="true"><div class="tag-head"><strong>x</strong></div></div>
+          <div class="tag">
+            <div class="tag-head"><strong>DuCore kit</strong><span>Box 3 of 8</span></div>
+            <dl>
+              <dt>Panel</dt><dd>DB-L03-02</dd>
+              <dt>Circuit</dt><dd>C07</dd>
+              <dt>Cable</dt><dd>4C × 16 mm² Cu/XLPE/SWA/PVC</dd>
+              <dt>Length</dt><dd>23.5 m</dd>
+              <dt>Route</dt><dd>MDB to DB-L03-02</dd>
+            </dl>
           </div>
-          <div class="form-group">
-            <label>Email Address</label>
-            <input type="email" name="email" required>
-          </div>
-          <div class="form-group">
-            <label>Requirements / BOQ Paste</label>
-            <textarea name="message" rows="5" placeholder="List items, cable sizes, or upload link..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Request</button>
-        </form>
-
+          <figcaption>Sample tag. The fields follow your cable schedule.</figcaption>
+        </figure>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="band how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="how-title">From BOQ to site in three steps</h2>
+          <p>One contact from enquiry to delivery. You always know who has your order.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Send your BOQ</h3>
+            <p>Email or WhatsApp your bill of quantities, cable schedule or drawings. We check every spec and standard.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Approve the quote</h3>
+            <p>You get prices, lead times and datasheets for consultant approval, within 24 hours.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Receive it on site</h3>
+            <p>We deliver to your site, packed and labelled so it is ready to install.</p>
+          </li>
+        </ol>
+        <div class="how-cta">
+          <a class="btn btn--primary" href="#quote">Send your BOQ</a>
+          <p>Prefer to talk first? Call <a href="tel:+971545766707">+971 54 576 6707</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPANY ================= -->
+    <section class="band company" id="company" aria-labelledby="company-title">
+      <div class="wrap company-grid">
+        <div class="company-copy">
+          <h2 id="company-title">A Dubai supplier that reads the spec first.</h2>
+          <p>DuCore Cable Technologies is a trading and technical consultancy company licensed in Meydan Free Zone, Dubai. We work for contractors, panel builders and facility teams who need the right cable on site the first time.</p>
+          <p>Every quote starts with your specification, not with what is on the shelf.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Licence</dt><dd>Meydan Free Zone, Dubai</dd></div>
+          <div><dt>Activities</dt><dd>General trading, technical installation consultancy, logistics consultancy</dd></div>
+          <div><dt>Customs</dt><dd>Registered with Dubai Customs for import and export</dd></div>
+          <div><dt>Serving</dt><dd>Sites across the UAE and the GCC</dd></div>
+          <div><dt>Office</dt><dd>Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba, Dubai</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================= QUOTE ================= -->
+    <section class="band quote on-dark" id="quote" aria-labelledby="quote-title">
+      <div class="wrap quote-grid">
+        <div>
+          <h2 id="quote-title">Send your BOQ</h2>
+          <p class="quote-lede">Tell us what you need and where it is going. We reply within 24 hours with prices, lead times and datasheets.</p>
+          <ul class="contact-list">
+            <li><svg aria-hidden="true"><use href="#i-mail"/></svg><div><small>Email</small><a href="mailto:info@ducore.ae">info@ducore.ae</a></div></li>
+            <li><svg aria-hidden="true"><use href="#i-phone"/></svg><div><small>Phone and WhatsApp</small><a href="tel:+971545766707">+971 54 576 6707</a></div></li>
+            <li><svg aria-hidden="true"><use href="#i-pin"/></svg><div><small>Office</small>Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba, Dubai</div></li>
+            <li><svg aria-hidden="true"><use href="#i-clock"/></svg><div><small>Hours</small>Monday to Saturday, 9:00 to 18:00</div></li>
+          </ul>
+        </div>
+
+        <form class="rfq" id="rfq" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name">
+              <span class="field-error" id="e-name" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="f-company">Company <span class="opt">(optional)</span></label>
+              <input id="f-company" name="company" autocomplete="organization">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-email">Email <span class="opt">(optional)</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="e-email">
+              <span class="field-error" id="e-email" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone <span class="opt">(optional)</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+971">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-line">Product line</label>
+              <select id="f-line" name="line">
+                <option>Power and control cable</option>
+                <option>Data and instrumentation</option>
+                <option>Panel and automation parts</option>
+                <option>Project kitting</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-site">Deliver to</label>
+              <select id="f-site" name="site">
+                <option>Dubai</option>
+                <option>Abu Dhabi</option>
+                <option>Sharjah</option>
+                <option>Ajman</option>
+                <option>Ras Al Khaimah</option>
+                <option>Fujairah</option>
+                <option>Umm Al Quwain</option>
+                <option>Outside the UAE</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-items">Items or BOQ</label>
+            <textarea id="f-items" name="items" required aria-describedby="e-items" placeholder="Paste your BOQ, or list size, cores, type and length. For example: 4C × 16 mm² XLPE/SWA/PVC, 250 m"></textarea>
+            <span class="field-error" id="e-items" aria-live="polite"></span>
+          </div>
+          <div class="rfq-actions">
+            <button class="btn btn--primary" type="submit" data-send="email"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email my request</button>
+            <button class="btn btn--ghost-dark" type="submit" data-send="whatsapp"><svg aria-hidden="true"><use href="#i-chat"/></svg>Send on WhatsApp</button>
+          </div>
+          <p class="rfq-note">Your email or WhatsApp opens with this request filled in. Attach your BOQ file there before you send.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer on-dark">
     <div class="wrap">
       <div class="footer-grid">
-        <div>
-          <h4 style="color: white; margin-bottom: 12px;">DuCore Cable Technologies</h4>
-          <p>Specialized sourcing and supply chain solutions for the UAE electrical and automation sector.</p>
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="DuCore Cable Technologies, back to top">
+            <img src="assets/mark.svg" alt="" width="42" height="42" loading="lazy">
+            <span class="brand-name"><b>DuCore</b><span>Cable Technologies</span></span>
+          </a>
+          <p lang="ar" dir="rtl" class="arabic-name">دوكور كيبل تيكنولوجيز</p>
+          <p>Cable and automation supply, matched to your BOQ.</p>
         </div>
         <div>
-          <h4 style="color: white; margin-bottom: 12px;">Links</h4>
-          <ul style="list-style: none; padding: 0;">
-            <li style="margin-bottom: 8px;"><a href="#products">Products</a></li>
-            <li style="margin-bottom: 8px;"><a href="#services">Services</a></li>
-            <li style="margin-bottom: 8px;"><a href="#contact">Contact</a></li>
+          <h2>Contact</h2>
+          <ul>
+            <li><a href="mailto:info@ducore.ae">info@ducore.ae</a></li>
+            <li><a href="tel:+971545766707">+971 54 576 6707</a></li>
+            <li><a href="https://wa.me/971545766707" target="_blank" rel="noopener">WhatsApp</a></li>
           </ul>
         </div>
         <div>
-          <h4 style="color: white; margin-bottom: 12px;">Legal</h4>
-          <ul style="list-style: none; padding: 0;">
-            <li style="margin-bottom: 8px;"><a href="#">Privacy Policy</a></li>
-            <li style="margin-bottom: 8px;"><a href="#">Terms of Supply</a></li>
+          <h2>Office</h2>
+          <address>Meydan Grandstand, 6th Floor<br>Meydan Road, Nad Al Sheba<br>Dubai, United Arab Emirates</address>
+        </div>
+        <div>
+          <h2>Site</h2>
+          <ul>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#kitting">Kitting</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#company">Company</a></li>
+            <li><a href="#quote">Send your BOQ</a></li>
           </ul>
         </div>
       </div>
-      <div style="border-top: 1px solid #1e293b; padding-top: 20px; text-align: center; font-size: 0.85rem;">
-        &copy; 2026 DuCore Cable Technologies. All rights reserved.
-      </div>
+      <p class="footer-base">© <span id="year">2026</span> DuCore Cable Technologies. Licensed in Meydan Free Zone, Dubai.</p>
     </div>
   </footer>
 
   <script>
-    const grid = document.getElementById('dotsGrid');
-    const container = document.getElementById('visualContainer');
-    
-    // Create dense grid (approx 2500 dots)
-    const DOTS_COUNT = 2500; 
-    
-    for(let i=0; i<DOTS_COUNT; i++){
-      const dot = document.createElement('div');
-      dot.classList.add('dot');
-      grid.appendChild(dot);
-    }
-    
-    // Halo Glow Logic
-    const dots = document.querySelectorAll('.dot');
-    
-    container.addEventListener('mousemove', (e) => {
-      // Get container boundaries
-      const rect = container.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      
-      // Radius of the halo
-      const radius = 100; 
+  (function () {
+    var WA_NUMBER = '971545766707';
+    var EMAIL = 'info@ducore.ae';
 
-      dots.forEach(dot => {
-        // Get dot position relative to container
-        const dotX = dot.offsetLeft;
-        const dotY = dot.offsetTop;
-        
-        // Calculate distance
-        const dist = Math.sqrt(Math.pow(x - dotX, 2) + Math.pow(y - dotY, 2));
-        
-        if (dist < radius) {
-          dot.classList.add('active');
-          // Optional: Scale based on proximity
-          // dot.style.opacity = 1 - (dist / radius); 
-        } else {
-          dot.classList.remove('active');
-        }
+    /* ---------- Mobile menu ---------- */
+    var header = document.querySelector('.site-header');
+    var toggle = document.querySelector('.menu-toggle');
+    var nav = document.getElementById('site-nav');
+    function setMenu(open) {
+      header.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+    toggle.addEventListener('click', function () { setMenu(!header.classList.contains('is-open')); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && header.classList.contains('is-open')) { setMenu(false); toggle.focus(); } });
+
+    /* ---------- Product tabs ---------- */
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+    function selectTab(tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { selectTab(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') next = tabs[0];
+        if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); selectTab(next, true); }
       });
     });
 
-    // Clear on mouse leave
-    container.addEventListener('mouseleave', () => {
-      dots.forEach(dot => dot.classList.remove('active'));
+    /* ---------- "Get a price" buttons pre-fill the form ---------- */
+    var lineSelect = document.getElementById('f-line');
+    document.querySelectorAll('[data-line]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        lineSelect.value = el.getAttribute('data-line');
+        setTimeout(function () { document.getElementById('f-name').focus({ preventScroll: true }); }, 450);
+      });
     });
-  </script>
 
+    /* ---------- RFQ form: opens email or WhatsApp with the request filled in ---------- */
+    var form = document.getElementById('rfq');
+    var sendVia = 'email';
+    form.querySelectorAll('[data-send]').forEach(function (b) {
+      b.addEventListener('click', function () { sendVia = b.getAttribute('data-send'); });
+    });
+
+    function setError(id, msg) {
+      var input = document.getElementById('f-' + id);
+      document.getElementById('e-' + id).textContent = msg;
+      if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+      return !msg;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = {
+        name: form.elements['name'].value.trim(),
+        company: form.elements['company'].value.trim(),
+        email: form.elements['email'].value.trim(),
+        phone: form.elements['phone'].value.trim(),
+        line: form.elements['line'].value,
+        site: form.elements['site'].value,
+        items: form.elements['items'].value.trim()
+      };
+      var ok = true;
+      ok = setError('name', d.name ? '' : 'Add your name so we know who to reply to.') && ok;
+      ok = setError('email', (!d.email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) ? '' : 'Check the email address. It should look like name@company.com.') && ok;
+      ok = setError('items', d.items ? '' : 'List the items you need, or paste your BOQ.') && ok;
+      if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); return; }
+
+      var lines = [
+        'Name: ' + d.name,
+        d.company ? 'Company: ' + d.company : null,
+        d.email ? 'Email: ' + d.email : null,
+        d.phone ? 'Phone: ' + d.phone : null,
+        'Product line: ' + d.line,
+        'Deliver to: ' + d.site,
+        '',
+        'Items:',
+        d.items
+      ].filter(function (l) { return l !== null; }).join('\n');
+
+      if (sendVia === 'whatsapp') {
+        window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent('RFQ for DuCore\n\n' + lines), '_blank', 'noopener');
+      } else {
+        var subject = 'RFQ: ' + d.line + ' for ' + (d.company || d.name);
+        window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines + '\n\n(Attach your BOQ file to this email.)');
+      }
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  })();
+  </script>
 </body>
 </html>
